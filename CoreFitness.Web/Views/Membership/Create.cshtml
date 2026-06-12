@@ -1,0 +1,60 @@
+﻿@model CoreFitness.Web.ViewModels.Memberships.CreateMembershipViewModel
+
+@{
+    ViewData["Title"] = "Medlemskap";
+}
+
+<section class="page-heading">
+    <p class="hero-label">MEDLEMSKAP</p>
+    <h1>Välj medlemskap</h1>
+
+    <p>
+        Välj det medlemskap som passar din träning bäst.
+    </p>
+</section>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="membership-grid">
+        <label class="membership-card">
+            <input asp-for="MembershipType"
+                   type="radio"
+                   value="Basic" />
+
+            <span class="membership-name">Basic</span>
+            <strong>299 kr/mån</strong>
+            <span>Tillgång till gymmet</span>
+        </label>
+
+        <label class="membership-card">
+            <input asp-for="MembershipType"
+                   type="radio"
+                   value="Premium" />
+
+            <span class="membership-name">Premium</span>
+            <strong>399 kr/mån</strong>
+            <span>Gym och träningspass</span>
+        </label>
+
+        <label class="membership-card">
+            <input asp-for="MembershipType"
+                   type="radio"
+                   value="Annual" />
+
+            <span class="membership-name">Annual</span>
+            <strong>3 999 kr/år</strong>
+            <span>Full tillgång under ett år</span>
+        </label>
+    </div>
+
+    <span asp-validation-for="MembershipType"></span>
+
+    <button type="submit">
+        Skapa medlemskap
+    </button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

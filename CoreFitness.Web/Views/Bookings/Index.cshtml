@@ -1,0 +1,41 @@
+﻿@model CoreFitness.Web.ViewModels.Bookings.BookingIndexViewModel
+
+@{
+    ViewData["Title"] = "Mina bokningar";
+}
+
+<section class="page-heading">
+    <p class="hero-label">MINA BOKNINGAR</p>
+    <h1>Bokade träningspass</h1>
+
+    <p>
+        Här ser du och hanterar dina kommande bokningar.
+    </p>
+</section>
+
+@if (Model.Bookings.Count == 0)
+{
+    <section class="card empty-state">
+        <h2>Du har inga bokningar</h2>
+
+        <p>
+            Utforska våra träningspass och hitta ett pass som passar dig.
+        </p>
+
+        <a class="button"
+           asp-controller="GymClasses"
+           asp-action="Index">
+            Se träningspass
+        </a>
+    </section>
+}
+else
+{
+    <section class="booking-grid">
+        @foreach (var booking in Model.Bookings)
+        {
+            <partial name="_BookingCard"
+                     model="booking" />
+        }
+    </section>
+}

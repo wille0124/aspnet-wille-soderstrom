@@ -1,0 +1,28 @@
+﻿@if (User.Identity?.IsAuthenticated == true)
+{
+    <a asp-controller="Account"
+       asp-action="Profile">
+        Profil
+    </a>
+
+    <form asp-controller="Account"
+          asp-action="Logout"
+          method="post"
+          class="inline-form">
+        <button type="submit">
+            Logga ut
+        </button>
+    </form>
+}
+else
+{
+    <a asp-controller="Account"
+       asp-action="Register">
+        Registrera
+    </a>
+
+    <a asp-controller="Account"
+       asp-action="Login">
+        Logga in
+    </a>
+}

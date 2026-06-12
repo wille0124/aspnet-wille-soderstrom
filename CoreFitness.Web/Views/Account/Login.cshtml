@@ -1,0 +1,56 @@
+﻿@model CoreFitness.Web.ViewModels.Account.LoginViewModel
+
+@{
+    ViewData["Title"] = "Logga in";
+}
+
+<section class="auth-page">
+    <div class="auth-card">
+        <p class="hero-label">VÄLKOMMEN TILLBAKA</p>
+
+        <h1>Logga in</h1>
+
+        <p>
+            Logga in för att hantera medlemskap och bokningar.
+        </p>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly"></div>
+
+            <div>
+                <label asp-for="Email"></label>
+                <input asp-for="Email"
+                       placeholder="namn@exempel.se" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <div>
+                <label asp-for="Password"></label>
+                <input asp-for="Password"
+                       placeholder="Ditt lösenord" />
+                <span asp-validation-for="Password"></span>
+            </div>
+
+            <label class="checkbox-row">
+                <input asp-for="RememberMe" />
+                <span>Kom ihåg mig</span>
+            </label>
+
+            <button type="submit">
+                Logga in
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            Har du inget konto?
+
+            <a asp-action="Register">
+                Registrera dig
+            </a>
+        </p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

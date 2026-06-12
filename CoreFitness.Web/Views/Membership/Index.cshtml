@@ -1,0 +1,103 @@
+﻿@model CoreFitness.Web.ViewModels.Memberships.MembershipDetailsViewModel
+
+@{
+    ViewData["Title"] = "Mitt medlemskap";
+}
+
+<section class="membership-dashboard">
+    <header class="membership-dashboard__heading">
+        <div>
+            <p class="hero-label">CORE FITNESS CLUB</p>
+            <h1>Mitt medlemskap</h1>
+
+            <p>
+                Här hittar du information om din plan,
+                giltighetstid och medlemsstatus.
+            </p>
+        </div>
+    </header>
+
+    <article class="membership-premium-card">
+        <div class="membership-premium-card__glow"></div>
+
+        <header class="membership-premium-card__header">
+            <div>
+                <span class="membership-eyebrow">
+                    AKTUELL PLAN
+                </span>
+
+                <h2>@Model.MembershipType</h2>
+
+                <p>
+                    Ditt medlemskap hos CoreFitness
+                </p>
+            </div>
+
+            <span class="membership-status-badge">
+                <span class="membership-status-dot"></span>
+                @Model.Status
+            </span>
+        </header>
+
+        <div class="membership-divider"></div>
+
+        <div class="membership-stat-grid">
+            <div class="membership-stat">
+                <span class="membership-stat__label">
+                    Startdatum
+                </span>
+
+                <strong>
+                    @Model.StartDate.ToString("dd MMM yyyy")
+                </strong>
+            </div>
+
+            <div class="membership-stat">
+                <span class="membership-stat__label">
+                    Slutdatum
+                </span>
+
+                <strong>
+                    @Model.EndDate.ToString("dd MMM yyyy")
+                </strong>
+            </div>
+
+            <div class="membership-stat">
+                <span class="membership-stat__label">
+                    Medlemskap
+                </span>
+
+                <strong>
+                    @Model.MembershipType
+                </strong>
+            </div>
+        </div>
+
+        <footer class="membership-premium-card__footer">
+            <div>
+                <span class="membership-footer-label">
+                    Nästa steg
+                </span>
+
+                <p>
+                    Hitta ett pass och fortsätt mot dina mål.
+                </p>
+            </div>
+
+            <div class="membership-actions">
+                <a class="button"
+                   asp-controller="GymClasses"
+                   asp-action="Index">
+                    Utforska träningspass
+                </a>
+
+                <a class="membership-text-link"
+                   asp-controller="MyAccount"
+                   asp-action="Index">
+                    Gå till Min sida
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </footer>
+    </article>
+</section>

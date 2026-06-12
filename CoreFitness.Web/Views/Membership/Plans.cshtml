@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Medlemskap";
+}
+
+<section class="page-heading">
+    <p class="hero-label">MEDLEMSKAP</p>
+    <h1>Hitta rätt medlemskap</h1>
+
+    <p>
+        Välj en plan som passar dina mål och din träning.
+    </p>
+</section>
+
+<div class="membership-grid">
+    <article class="membership-card">
+        <span class="membership-name">Basic</span>
+        <strong>299 kr/mån</strong>
+        <p>Tillgång till gymmet.</p>
+    </article>
+
+    <article class="membership-card">
+        <span class="membership-name">Premium</span>
+        <strong>399 kr/mån</strong>
+        <p>Gym och träningspass.</p>
+    </article>
+
+    <article class="membership-card">
+        <span class="membership-name">Annual</span>
+        <strong>3 999 kr/år</strong>
+        <p>Full tillgång under ett år.</p>
+    </article>
+</div>
+
+<div class="hero-actions">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="button"
+           asp-action="Index">
+            Mitt medlemskap
+        </a>
+    }
+    else
+    {
+        <a class="button"
+           asp-controller="Account"
+           asp-action="Register">
+            Registrera dig
+        </a>
+    }
+</div>

@@ -1,0 +1,80 @@
+﻿@model CoreFitness.Web.ViewModels.Account.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Mina uppgifter";
+}
+
+<section class="auth-page">
+    <div class="auth-card">
+        <p class="hero-label">MITT KONTO</p>
+
+        <h1>Mina uppgifter</h1>
+
+        <p>
+            Här kan du visa och uppdatera dina personuppgifter.
+        </p>
+
+        @if (TempData["SuccessMessage"] is string message)
+        {
+            <div class="success-message">
+                @message
+            </div>
+        }
+
+        <form asp-action="Profile" method="post">
+            <div asp-validation-summary="ModelOnly"></div>
+
+            <div>
+                <label asp-for="FirstName"></label>
+                <input asp-for="FirstName" />
+                <span asp-validation-for="FirstName"></span>
+            </div>
+
+            <div>
+                <label asp-for="LastName"></label>
+                <input asp-for="LastName" />
+                <span asp-validation-for="LastName"></span>
+            </div>
+
+            <div>
+                <label asp-for="Email"></label>
+                <input asp-for="Email" />
+                <span asp-validation-for="Email"></span>
+            </div>
+
+            <button type="submit">
+                Spara ändringar
+            </button>
+        </form>
+
+        <div class="profile-security">
+            <h2>Säkerhet</h2>
+
+            <p>
+                Uppdatera ditt lösenord för att hålla kontot säkert.
+            </p>
+
+            <a class="button button-secondary"
+               asp-action="ChangePassword">
+                Byt lösenord
+            </a>
+        </div>
+
+        <div class="danger-zone">
+            <h2>Ta bort konto</h2>
+
+            <p>
+                Kontot, medlemskapet och dina bokningar tas bort permanent.
+            </p>
+
+            <a class="danger-link"
+               asp-action="DeleteAccount">
+                Ta bort mitt konto
+            </a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

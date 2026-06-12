@@ -1,0 +1,78 @@
+﻿@model CoreFitness.Web.ViewModels.GymClasses.GymClassListItemViewModel
+
+<article class="gym-class-card">
+    <div class="gym-class-card__top">
+        <span class="gym-class-category">
+            @Model.Category
+        </span>
+
+        <span class="gym-class-date">
+            @Model.StartTime.ToString("dd MMM")
+        </span>
+    </div>
+
+    <h2>@Model.Name</h2>
+
+    <div class="gym-class-details">
+        <p>
+            <strong>Datum:</strong>
+            @Model.StartTime.ToString("yyyy-MM-dd")
+        </p>
+
+        <p>
+            <strong>Tid:</strong>
+            @Model.StartTime.ToString("HH:mm")
+        </p>
+
+        <p>
+            <strong>Instruktör:</strong>
+            @Model.Instructor
+        </p>
+    </div>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="gym-class-actions">
+            @if (Model.IsBooked)
+            {
+                <span class="booked-badge">
+                    ✓ Bokad
+                </span>
+
+                <a class="gym-class-link"
+                   asp-controller="Bookings"
+                   asp-action="Index">
+                    Mina bokningar
+                </a>
+            }
+            else
+            {
+                <form asp-controller="Bookings"
+                      asp-action="Book"
+                      asp-route-gymClassId="@Model.Id"
+                      method="post">
+                    <button type="submit">
+                        Boka pass
+                    </button>
+                </form>
+            }
+
+            <a class="gym-class-link"
+               asp-controller="GymClasses"
+               asp-action="Edit"
+               asp-route-id="@Model.Id">
+                Redigera
+            </a>
+
+            <form asp-controller="GymClasses"
+                  asp-action="Delete"
+                  asp-route-id="@Model.Id"
+                  method="post">
+                <button type="submit"
+                        class="gym-class-delete">
+                    Ta bort
+                </button>
+            </form>
+        </div>
+    }
+</article>

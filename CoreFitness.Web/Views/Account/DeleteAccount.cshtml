@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Ta bort konto";
+}
+
+<section class="auth-page">
+    <div class="auth-card delete-account-card">
+        <p class="hero-label">VARNING</p>
+
+        <h1>Ta bort konto</h1>
+
+        <p>
+            Är du säker på att du vill ta bort ditt konto?
+        </p>
+
+        <div class="delete-warning">
+            Alla personuppgifter, medlemskap och bokningar
+            tas bort permanent. Åtgärden går inte att ångra.
+        </div>
+
+        <form asp-action="DeleteAccount" method="post">
+            <button type="submit" class="danger-button">
+                Ja, ta bort mitt konto
+            </button>
+
+            <a class="button button-secondary"
+               asp-action="Profile">
+                Avbryt
+            </a>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - CoreFitness</title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container site-nav">
+            <a class="site-logo"
+               asp-controller="Home"
+               asp-action="Index">
+                CoreFitness
+            </a>
+
+            <nav class="nav-links">
+                <a asp-controller="Home"
+                   asp-action="Index">
+                    Hem
+                </a>
+
+                <a asp-controller="GymClasses"
+                   asp-action="Index">
+                    Träningspass
+                </a>
+
+                <a asp-controller="Membership"
+                   asp-action="Plans">
+                    Medlemskap
+                </a>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="MyAccount"
+                       asp-action="Index">
+                        Min sida
+                    </a>
+                }
+
+                <a asp-controller="Home"
+                   asp-action="CustomerService">
+                    Kundservice
+                </a>
+
+                <partial name="_LoginPartial" />
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-section">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong>CoreFitness</strong>
+
+            <p>
+                Träning, medlemskap och bokningar på ett ställe.
+            </p>
+
+            <p>
+                &copy; @DateTime.Now.Year CoreFitness
+            </p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

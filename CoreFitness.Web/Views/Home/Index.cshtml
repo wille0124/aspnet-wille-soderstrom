@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Hem";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-label">CORE FITNESS CLUB</p>
+
+        <h1>Träna starkare. Må bättre.</h1>
+
+        <p>
+            Skapa ett medlemskap, hitta träningspass
+            och hantera dina bokningar på ett ställe.
+        </p>
+
+        <div class="hero-actions">
+            <a class="button"
+               asp-controller="Membership"
+               asp-action="Index">
+                Bli medlem
+            </a>
+
+            <a class="button button-secondary"
+               asp-controller="GymClasses"
+               asp-action="Index">
+                Se träningspass
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="~/images/corefitness/home-hero.jpg"
+             alt="Träning på CoreFitness" />
+    </div>
+</section>

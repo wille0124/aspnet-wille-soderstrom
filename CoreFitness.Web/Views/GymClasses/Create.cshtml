@@ -1,0 +1,41 @@
+﻿@model CoreFitness.Web.ViewModels.GymClasses.CreateGymClassViewModel
+
+@{
+    ViewData["Title"] = "Skapa träningspass";
+}
+
+<h1>Skapa träningspass</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <div>
+        <label asp-for="StartTime"></label>
+        <input asp-for="StartTime" type="datetime-local" />
+        <span asp-validation-for="StartTime"></span>
+    </div>
+
+    <div>
+        <label asp-for="Instructor"></label>
+        <input asp-for="Instructor" />
+        <span asp-validation-for="Instructor"></span>
+    </div>
+
+    <div>
+        <label asp-for="Category"></label>
+        <input asp-for="Category" />
+        <span asp-validation-for="Category"></span>
+    </div>
+
+    <button type="submit">Skapa pass</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

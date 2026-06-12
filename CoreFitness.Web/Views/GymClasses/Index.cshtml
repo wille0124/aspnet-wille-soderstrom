@@ -1,0 +1,50 @@
+﻿@model CoreFitness.Web.ViewModels.GymClasses.GymClassIndexViewModel
+
+@{
+    ViewData["Title"] = "Träningspass";
+}
+
+<section class="page-heading">
+    <p class="hero-label">TRÄNINGSPASS</p>
+    <h1>Hitta ditt nästa pass</h1>
+
+    <p>
+        Se kommande träningspass och boka det som passar dig.
+    </p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="button"
+           asp-action="Create">
+            Skapa träningspass
+        </a>
+    }
+</section>
+
+@if (TempData["BookingError"] is string error)
+{
+    <div class="booking-error">
+        @error
+    </div>
+}
+
+@if (Model.GymClasses.Count == 0)
+{
+    <section class="card">
+        <h2>Inga träningspass just nu</h2>
+
+        <p>
+            Det finns inga framtida pass att visa.
+        </p>
+    </section>
+}
+else
+{
+    <section class="gym-class-grid">
+        @foreach (var gymClass in Model.GymClasses)
+        {
+            <partial name="_GymClassCard"
+                     model="gymClass" />
+        }
+    </section>
+}

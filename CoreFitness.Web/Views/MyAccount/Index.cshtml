@@ -1,0 +1,94 @@
+﻿@model CoreFitness.Web.ViewModels.MyAccount.MyAccountViewModel
+
+@{
+    ViewData["Title"] = "Min sida";
+}
+
+<section class="page-heading">
+    <p class="hero-label">MITT KONTO</p>
+    <h1>Min sida</h1>
+
+    <p>
+        Här ser du ditt medlemskap och dina bokade träningspass.
+    </p>
+</section>
+
+<div class="my-account-layout">
+    <section class="account-membership-card">
+        <h2>Mitt medlemskap</h2>
+
+        @if (Model.Membership is null)
+        {
+            <p>Du har inget aktivt medlemskap.</p>
+
+            <a class="button"
+               asp-controller="Membership"
+               asp-action="Create">
+                Skapa medlemskap
+            </a>
+        }
+        else
+        {
+            <span class="membership-status-badge">
+                <span class="membership-status-dot"></span>
+                @Model.Membership.Status
+            </span>
+
+            <h3>@Model.Membership.MembershipType</h3>
+
+            <div class="account-membership-row">
+                <span>Startdatum</span>
+                <strong>
+                    @Model.Membership.StartDate.ToString("yyyy-MM-dd")
+                </strong>
+            </div>
+
+            <div class="account-membership-row">
+                <span>Slutdatum</span>
+                <strong>
+                    @Model.Membership.EndDate.ToString("yyyy-MM-dd")
+                </strong>
+            </div>
+
+            <a class="membership-text-link"
+               asp-controller="Membership"
+               asp-action="Index">
+                Visa medlemskap →
+            </a>
+        }
+    </section>
+
+    <section class="account-bookings">
+        <div class="account-section-heading">
+            <h2>Mina bokningar</h2>
+
+            <a asp-controller="GymClasses"
+               asp-action="Index">
+                Se alla pass
+            </a>
+        </div>
+
+        @if (Model.Bookings.Count == 0)
+        {
+            <div class="card empty-state">
+                <p>Du har inga bokade pass.</p>
+
+                <a class="button"
+                   asp-controller="GymClasses"
+                   asp-action="Index">
+                    Hitta träningspass
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="account-booking-list">
+                @foreach (var booking in Model.Bookings)
+                {
+                    <partial name="~/Views/Bookings/_BookingCard.cshtml"
+                             model="booking" />
+                }
+            </div>
+        }
+    </section>
+</div>

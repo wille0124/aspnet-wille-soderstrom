@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Sidan hittades inte";
+}
+
+<section class="not-found-page">
+    <div class="not-found-content">
+        <p class="hero-label">404</p>
+
+        <h1>Sidan hittades inte</h1>
+
+        <p>
+            Sidan du försöker öppna finns inte eller har flyttats.
+        </p>
+
+        <a class="button"
+           asp-controller="Home"
+           asp-action="Index">
+            Till startsidan
+        </a>
+    </div>
+
+    <div class="not-found-code" aria-hidden="true">
+        404
+    </div>
+</section>
